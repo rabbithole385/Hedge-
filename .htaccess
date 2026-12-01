@@ -1,21 +1,33 @@
 RewriteEngine On
 
-# Domain root -> the website in /en/  (302, so browsers never cache it permanently)
-RewriteRule ^$ /en/ [R=302,L]
-
 # Old or removed pages -> their replacements (keeps old links and search results working)
-RewriteRule ^en/quanticorp\.html$ /en/why-nexoracopy.html [R=301,L]
-RewriteRule ^en/why-hedgeinv\.html$ /en/why-nexoracopy.html [R=301,L]
-RewriteRule ^en/awards\.html$ /en/regulation.html [R=301,L]
-RewriteRule ^en/ai-market-buzz\.html$ /en/market-news.html [R=301,L]
-RewriteRule ^en/featured-ideas\.html$ /en/technical-views.html [R=301,L]
-RewriteRule ^en/professional-economic-calendar\.html$ /en/economic-calendar.html [R=301,L]
-RewriteRule ^en/forex-vps\.html$ /en/investing.html [R=301,L]
-RewriteRule ^en/(?:reviewapi|Hero_Section|promotions|main)\.html$ /en/ [R=301,L]
+RewriteRule ^(?:en/)?quanticorp\.html$ /why-nexoracopy.html [R=301,L]
+RewriteRule ^(?:en/)?why-hedgeinv\.html$ /why-nexoracopy.html [R=301,L]
+RewriteRule ^(?:en/)?awards\.html$ /regulation.html [R=301,L]
+RewriteRule ^(?:en/)?ai-market-buzz\.html$ /market-news.html [R=301,L]
+RewriteRule ^(?:en/)?featured-ideas\.html$ /technical-views.html [R=301,L]
+RewriteRule ^(?:en/)?professional-economic-calendar\.html$ /economic-calendar.html [R=301,L]
+RewriteRule ^(?:en/)?forex-vps\.html$ /investing.html [R=301,L]
+RewriteRule ^(?:en/)?(?:reviewapi|Hero_Section|promotions|main)\.html$ / [R=301,L]
+
+# Redirect legacy /en and /en/... URLs to root /...
+RewriteCond %{THE_REQUEST} \s/+en(?:/index\.html)?/?[\s?] [NC]
+RewriteRule ^ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+en/([^\s?]+)[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
 
 # Sitemap and robots for whatever domain the site runs on
 RewriteRule ^sitemap\.xml$ sitemap.php [END]
 RewriteRule ^robots\.txt$ robots.php [END]
+
+# Domain root -> serve public website directly at / (no /en/ prefix)
+RewriteRule ^$ en/index.html [L]
+
+# Serve public marketing pages and assets from en/ transparently at /
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/en/$1 -f
+RewriteRule ^(.+)$ en/$1 [L]
 
 Options -Indexes
 

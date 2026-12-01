@@ -2,7 +2,7 @@
 // Canonical sitemap origin, with an environment override for staging.
 header('Content-Type: application/xml; charset=utf-8');
 $siteUrl = rtrim(getenv('SITE_URL') ?: 'https://nexoracopy.net', '/');
-$base = $siteUrl . '/en/';
+$base = $siteUrl . '/';
 $skip = ['index.html'];
 $pages = [''];
 foreach (glob(__DIR__ . '/en/*.html') as $f) { $n = basename($f); if (!in_array($n, $skip, true)) $pages[] = $n; }
