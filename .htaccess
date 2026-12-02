@@ -1,5 +1,9 @@
 RewriteEngine On
 
+# Strip accidental trailing backslashes (e.g. /admin/login.php\ -> /admin/login.php)
+RewriteCond %{THE_REQUEST} \s/+([^\s?]*?)%5[Cc]+[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
 # Old or removed pages -> their replacements (keeps old links and search results working)
 RewriteRule ^(?:en/)?quanticorp\.html$ /why-nexoracopy.html [R=301,L]
 RewriteRule ^(?:en/)?why-hedgeinv\.html$ /why-nexoracopy.html [R=301,L]
